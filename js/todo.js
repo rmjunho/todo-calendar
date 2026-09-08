@@ -2215,6 +2215,59 @@ if (location.search.includes('selftest')) {
   ok(!document.querySelector('.view-in') && !document.querySelector('.tabbar-anim'),
     're-rendering the same view does not — otherwise every checkbox tap would flash the screen');
 
+  // --- 광고 자리 -----------------------------------------------------------
+  // ★★ 여기서 지키는 것은 **계정이 정지되지 않는 조건**이다. render() 는
+  //   #app.innerHTML 을 통째로 갈아엎으므로, 광고가 #app 안에 있으면 렌더마다
+  //   파괴·재요청되고 구글은 그것을 무효 트래픽으로 본다(js/adzone.js).
+  //   그래서 "밖에 있는가" 와 "렌더를 넘겨도 같은 노드인가" 를 직접 본다.
+  state.view = 'month'; render();
+  const adz = document.getElementById('adzone');
+  ok(!!adz, 'the ad zone exists in the page');
+  ok(!!adz && !document.getElementById('app').contains(adz),
+    'the ad zone lives OUTSIDE #app — inside it, render() would destroy and re-request '
+    + 'the ad on every repaint, which Google counts as invalid traffic');
+  // 같은 **노드**여야 한다. 새로 만들어졌으면 광고도 새로 요청됐다는 뜻이다.
+  state.view = 'week'; render();
+  state.view = 'day'; render();
+  state.view = 'month'; render();
+  ok(document.getElementById('adzone') === adz,
+    'the ad zone survives repeated renders as the same node');
+
+  // 광고를 설정하기 전에는 자리를 한 픽셀도 안 먹는다. 속성이 아니라 **그려진**
+  // display 를 본다 — hidden 이 인라인 display 에 지는 사고를 이미 겪었다(CLAUDE.md).
+  eq(getComputedStyle(adz).display, 'none',
+    'with AdSense unconfigured the ad zone is not painted at all');
+  ok(!adz.querySelector('ins.adsbygoogle'),
+    'and no ad unit is created, so no request is ever made before approval');
+
+  // 탭 바가 광고 띠 **위로** 올라서는가. 겹치면 애드센스가 막는 배치가 된다.
+  // ★ px 리터럴로 적지 않는다(브라우저 확대에서 소수가 된다) — 변수를 흔들어
+  //   실제로 움직인 **거리**만 본다. 기댓값을 조건식으로 옮겨 적지도 않는다.
+  bar = document.getElementById('app').querySelector('.tabbar');
+  const barBefore = bar.getBoundingClientRect().bottom;
+  document.documentElement.style.setProperty('--tc-ad-h', '40px');
+  const barAfter = bar.getBoundingClientRect().bottom;
+  document.documentElement.style.setProperty('--tc-ad-h', '0px');
+  ok(Math.abs((barBefore - barAfter) - 40) < 0.6,
+    'the tab bar rises by exactly the ad height, so the two stack instead of overlapping',
+    'moved ' + (barBefore - barAfter).toFixed(2) + 'px for a 40px ad');
+
+  // 본문 아래 여백도 같이 늘어야 마지막 줄이 광고 뒤로 숨지 않는다.
+  const pageEl = document.getElementById('app').firstElementChild;
+  const padBefore = parseFloat(getComputedStyle(pageEl).paddingBottom);
+  document.documentElement.style.setProperty('--tc-ad-h', '40px');
+  const padAfter = parseFloat(getComputedStyle(pageEl).paddingBottom);
+  document.documentElement.style.setProperty('--tc-ad-h', '0px');
+  ok(Math.abs((padAfter - padBefore) - 40) < 0.6,
+    'the page reserves the same extra space below, so the last row is not hidden behind the ad',
+    'grew ' + (padAfter - padBefore).toFixed(2) + 'px for a 40px ad');
+
+  // 광고는 시트보다 **아래** 층이어야 한다. 시트 버튼 옆에 광고가 붙으면
+  // 잘못 눌리고, 그 오클릭이 곧 무효 클릭이다.
+  ok(parseInt(getComputedStyle(adz).zIndex, 10) < 60,
+    'the ad sits below the tab bar and the sheets in the stacking order',
+    'ad z-index ' + getComputedStyle(adz).zIndex);
+
   state.view = 'month'; render();
   app5 = document.getElementById('app');
   bar = app5.querySelector('.tabbar');

@@ -892,6 +892,10 @@ function render() {
     document.getElementById('app').innerHTML =
       '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;' +
       'font-size:15px;font-weight:600;color:var(--label-secondary)">' + esc(t('app.loading')) + '</div>';
+    // ★ 조기 반환 경로에도 훅이 필요하다. 로딩·로그인 화면에는 탭 바가 없으므로
+    //   syncAdZone() 이 광고를 내린다 — 안 부르면 로그아웃한 뒤에도 광고가
+    //   로그인 화면에 남는다(글이 거의 없는 화면 + 광고 = 애드센스 거절 사유).
+    if (typeof syncAdZone === 'function') syncAdZone();
     return;
   }
   // 약관 모달은 로그인 화면 위에만 뜬다 — 여기서 return 하므로 아래 본문 렌더까지
@@ -901,6 +905,7 @@ function render() {
   //   실패해 사유를 보여 줘야 하는 경우다.
   if (!state.user || state.showLogin) {
     document.getElementById('app').innerHTML = renderAuth() + (state.legal ? renderLegalSheet() : '');
+    if (typeof syncAdZone === 'function') syncAdZone();
     return;
   }
 
@@ -946,7 +951,11 @@ function render() {
         esc(t('guest.login')) + '</button>'
       : '<button class="btn btn-gray btn-sm" data-act="logout">' + esc(t('hdr.logout')) + '</button>') + '</div>';
 
-  let html = '<div style="max-width:1024px;margin:0 auto;padding:28px 16px 130px">' + accountBar +
+  // ★ 아래 여백 130px 은 떠 있는 캡슐 바의 자리다. 광고가 붙으면 그 띠만큼 더
+  //   비워야 마지막 줄이 광고 뒤로 숨지 않는다 — --tc-ad-h 는 adzone.js 가
+  //   **재서** 넣는 값이고, 광고가 없으면 0 이라 예전과 완전히 같다.
+  let html = '<div style="max-width:1024px;margin:0 auto;' +
+    'padding:28px 16px calc(130px + var(--tc-ad-h, 0px))">' + accountBar +
     '<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px">' +
       // 제목을 누르면 년·월 팝오버가 열린다. < > 로 한 칸씩 걸어가지 않아도 된다.
       // ★ position:relative 래퍼 — 팝오버가 top:100% 로 제목 바로 아래에 붙는다.
@@ -1469,7 +1478,11 @@ function render() {
   //   그 자리에 있는 할 일 줄이 안 눌린다.
   // ★ min-width:0 + overflow-x:auto — en 처럼 라벨이 길어져 캡슐이 좁은 화면에
   //   안 들어가면 캡슐 **안에서** 가로로 흐른다(페이지는 안 밀린다).
-  html += '<div style="position:fixed;left:0;right:0;bottom:22px;z-index:60;display:flex;' +
+  // ★ 광고 띠 위로 올라선다. 겹치지 않고 **쌓인다** — 광고는 bottom:0 이고
+  //   캡슐은 그 위 22px 이다. 광고가 없으면 --tc-ad-h 가 0 이라 예전 그대로다.
+  //   겹치게 두면 애드센스가 막는 배치(광고를 가리는 떠 있는 요소)가 된다.
+  html += '<div style="position:fixed;left:0;right:0;bottom:calc(22px + var(--tc-ad-h, 0px));' +
+    'z-index:60;display:flex;' +
     'justify-content:center;align-items:center;gap:12px;padding:0 10px;pointer-events:none">' +
     '<div class="tabbar' + (viewChanged ? ' tabbar-anim' : '') +
       '" style="pointer-events:auto;min-width:0;overflow-x:auto">' + segments + '</div>' +
@@ -1493,6 +1506,12 @@ function render() {
   applyJumpScroll();
   // ★ 반드시 innerHTML 뒤다 — 재려면 줄이 이미 문서에 붙어 있어야 한다.
   syncMemoBtns();
+  // 광고 자리. #app **바깥**이라 위 innerHTML 이 안 건드린다 — 여기서는 띄울
+  // 화면인지 보고 높이만 다시 잰다(js/adzone.js).
+  // ★ typeof 로 감싼다. 광고 차단기가 js/adzone.js 를 통째로 막는 일이 흔한데,
+  //   그때 여기서 ReferenceError 가 나면 render() 가 끊겨 **화면이 안 그려진다.**
+  //   광고 하나 때문에 앱을 죽이지 않는다.
+  if (typeof syncAdZone === 'function') syncAdZone();
 }
 
 // ---------------------------------------------------------------- 점프 팝오버
