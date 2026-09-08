@@ -280,7 +280,7 @@ const LEGAL = {
   terms: {
     title: 'Terms of Service',
     body: `
-<p class="meta">Effective 25 July 2026 · Version 1.0</p>
+<p class="meta">Effective 15 September 2026 · Version 2.0 (previous version 1.0, 25 July 2026)</p>
 
 <h2>1. Purpose</h2>
 <p>These terms set out the conditions of use and the rights and obligations of users and the
@@ -288,8 +288,9 @@ operator of <strong>Todo Calendar</strong> (the "Service"), a web service run by
 
 <h2>2. Accounts</h2>
 <ul>
-  <li>The Service is <strong>approval-based</strong>. After you request an account you can sign in
-      only once the operator approves it.</li>
+  <li>Once you sign up you can use the Service <strong>immediately, with no approval step</strong>.
+      You may also use it <strong>as a guest</strong> without an account; what you enter then is
+      never sent to the server and stays in your browser only.</li>
   <li>Signing in uses a <strong>name and a 6-digit PIN</strong>. Names must be unique across users.</li>
   <li>You are responsible for keeping your PIN safe. If you forget it, a reset email can be sent to
       the address you registered at sign-up.</li>
@@ -300,18 +301,31 @@ operator of <strong>Todo Calendar</strong> (the "Service"), a web service run by
 <p>The Service lets you record and review to-dos and schedules and synchronise them across your
 devices. The Service is provided <strong>free of charge</strong>.</p>
 
-<h2>4. Your obligations</h2>
+<h2>4. Advertising</h2>
+<ul>
+  <li>The Service may show <strong>advertising</strong> to cover its running costs. Ads may appear
+      <strong>whether or not you have an account</strong>.</li>
+  <li>Ads are supplied by third-party advertising providers. <strong>The operator is not
+      responsible for the content of ads or for the goods and services of advertisers.</strong>
+      Any dealing that follows from an ad is between you and the advertiser.</li>
+  <li>Cookies may be used to serve ads. What is collected, and how to opt out, is set out in
+      <strong>section 5 of the Privacy Policy (Interest-based advertising)</strong>.</li>
+  <li><strong>The contents of your to-dos, schedules, goals and notes are never used for
+      advertising and are never passed to advertising providers.</strong></li>
+</ul>
+
+<h2>5. Your obligations</h2>
 <ul>
   <li>Do not use another person's account or access the Service by improper means.</li>
   <li>Do not store content that breaks the law or infringes the rights of others.</li>
   <li>Do not interfere with the normal operation of the Service.</li>
 </ul>
 
-<h2>5. Changes to and suspension of the Service</h2>
+<h2>6. Changes to and suspension of the Service</h2>
 <p>The operator may change the Service or stop providing it. If the Service is discontinued, notice
 will be given in advance so far as reasonably possible, and users will be able to download their data.</p>
 
-<h2>6. Data and ending your use</h2>
+<h2>7. Data and ending your use</h2>
 <ul>
   <li>The to-do and schedule data you store belongs to you.</li>
   <li>If you wish to leave, ask the operator and your account and data will be deleted.
@@ -319,22 +333,22 @@ will be given in advance so far as reasonably possible, and users will be able t
   <li>If you breach section 4, the operator may suspend or refuse the account.</li>
 </ul>
 
-<h2>7. Limitation of liability</h2>
+<h2>8. Limitation of liability</h2>
 <p>The Service is run by an individual free of charge. The operator is not liable for loss arising
 from causes beyond the operator's control, such as natural disasters, network failures, or outages of
 external services (Google Firebase and the like).
 <strong>Please keep your own backup of anything important.</strong></p>
 
-<h2>8. Changes to these terms</h2>
+<h2>9. Changes to these terms</h2>
 <p>These terms may change. Changes will be announced within the Service and take effect from the time
 they are announced. If you do not accept a change, you may stop using the Service and ask to close
 your account.</p>
 
-<h2>9. Governing law and disputes</h2>
+<h2>10. Governing law and disputes</h2>
 <p>These terms are interpreted under the laws of the Republic of Korea. If a dispute arises out of
 the use of the Service, the operator and the user will make a good-faith effort to resolve it.</p>
 
-<h2>10. Governing language</h2>
+<h2>11. Governing language</h2>
 <p><strong>The Korean version of these terms is the authoritative text; the English version is
 provided for reference only.</strong> If the two differ in meaning, the Korean version prevails.</p>
 `
@@ -343,9 +357,11 @@ provided for reference only.</strong> If the two differ in meaning, the Korean v
   privacy: {
     title: 'Privacy Policy',
     body: `
-<p class="meta">Effective 25 July 2026 · Version 1.0</p>
+<p class="meta">Effective 15 September 2026 · Version 2.0 (previous version 1.0, 25 July 2026)</p>
 <p><strong>Todo Calendar</strong> (the "Service") collects only the items below and does not use
-them for any other purpose.</p>
+them for any other purpose. The Service <strong>shows advertising</strong>, and third-party
+advertising providers may use cookies in the course of that — see
+<strong>section 5 (Interest-based advertising)</strong>.</p>
 
 <h2>1. What is collected and why</h2>
 <table>
@@ -363,9 +379,13 @@ them for any other purpose.</p>
   <tr><td>Consent records<br>(items agreed, version, time, age bracket)</td>
       <td>Evidence of consent; identifying users under 14</td><td>Required</td></tr>
 </table>
-<p>Your name, email and PIN are <strong>entered by you at sign-up</strong>. Nothing else is collected
-automatically — <strong>no</strong> advertising identifiers, location, contacts or photos. The Service
-shows no advertising and uses no analytics tools.</p>
+<p>Your name, email and PIN are <strong>entered by you at sign-up</strong>. The operator collects
+<strong>no location, contacts, photos or device advertising identifiers (ADID/IDFA)</strong>, and
+uses no separate analytics tools.</p>
+<p>The Service does, however, <strong>show advertising</strong>, and advertising providers may store
+or read <strong>cookies</strong> in your browser. What those cookies collect is handled by the
+advertising provider rather than the operator; the items and <strong>how to opt out</strong> are set
+out in <strong>section 5 (Interest-based advertising)</strong>.</p>
 
 <h2>2. Retention period</h2>
 <ul>
@@ -376,8 +396,12 @@ shows no advertising and uses no analytics tools.</p>
 </ul>
 
 <h2>3. Disclosure to third parties</h2>
-<p>The Service <strong>does not provide your personal data to third parties.</strong> It is not sold
-or rented, and it is not used for advertising.</p>
+<p>The Service <strong>does not provide the personal data you enter</strong> — your name, email and
+PIN, and your to-dos, schedules, goals, categories and notes — <strong>to third parties.</strong> It
+is not sold or rented, and <strong>it is not used for advertising.</strong> In other words,
+<strong>what you write is never passed to advertising providers.</strong></p>
+<p>Information that advertising providers collect <strong>directly</strong> from your browser while
+serving ads is different in kind, and is described separately in section 5.</p>
 
 <h2>4. Processing entrusted to others</h2>
 <p>To the extent needed to run the Service, processing is entrusted as follows.</p>
@@ -390,7 +414,40 @@ or rented, and it is not used for advertising.</p>
 </table>
 <p>The processor may not use personal data for any purpose beyond the entrusted work.</p>
 
-<h2>5. Personal data of children under 14</h2>
+<h2>5. Interest-based advertising</h2>
+<p>The Service shows advertising through <strong>Google AdSense</strong> to cover its running costs.
+This section exists to make clear <strong>who collects what</strong> in connection with ads.</p>
+<ul>
+  <li>Third-party advertising providers, including Google, may use <strong>cookies</strong> to serve
+      ads based on your visits to this Service or to other websites.</li>
+  <li>What such a provider may collect includes <strong>cookie identifiers, IP address,
+      browser and device information, and ad impression and click records</strong>. That data is
+      collected and used by the advertising provider <strong>on its own responsibility</strong>;
+      <strong>the operator neither receives nor stores it.</strong></li>
+  <li>What the operator receives from the advertising provider is <strong>aggregated performance
+      data</strong> only — impressions, clicks and revenue. No information identifying an individual
+      user is received.</li>
+  <li><strong>The contents of your to-dos, schedules, goals and notes are never passed to
+      advertising providers.</strong> Ads are rendered in a separate area that cannot read that
+      data.</li>
+  <li>Ads <strong>may also appear when you use the Service as a guest</strong>, and the cookies above
+      may be used in the same way. It remains true that the Service itself collects no personal data
+      while you are a guest (section 6).</li>
+</ul>
+<p><strong>How to opt out</strong> — either of the following turns off interest-based advertising.
+Ads still appear either way; they simply stop being matched to your interests.</p>
+<ul>
+  <li><strong>Google My Ad Center</strong> —
+      <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">myadcenter.google.com</a>
+      lets you turn personalised ads off.</li>
+  <li><strong>Browser settings</strong> — you can block third-party cookies or delete stored cookies
+      in your browser.</li>
+</ul>
+<p>How Google processes information for advertising is described in
+<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google's
+partner sites policy</a>.</p>
+
+<h2>6. Personal data of children under 14</h2>
 <p><strong>Children under 14 cannot create an account.</strong> Sign-up requires confirming that you
 are 14 or older, and no account is created without it. The Service therefore <strong>does not collect
 personal data from children under 14</strong>.</p>
@@ -400,21 +457,21 @@ enter are never sent to the server; they stay in your browser's local storage.</
 <p>If an account belonging to a child under 14 is identified, that account and its data are deleted.
 A legal guardian may request deletion using the contact details below.</p>
 
-<h2>6. Your rights and how to exercise them</h2>
+<h2>7. Your rights and how to exercise them</h2>
 <ul>
   <li>You may at any time request <strong>access, correction, deletion, or suspension of
       processing</strong> of your personal data.</li>
   <li>To-do and schedule data can be edited and deleted directly in the Service.</li>
   <li>You can delete your account yourself under <strong>Settings → Delete account</strong>
       in the app; it takes effect immediately.</li>
-  <li><strong>Even if your sign-up was not approved, or you have already removed the app,</strong>
+  <li><strong>Even if you have already removed the app, or cannot sign in for any reason,</strong>
       you can request deletion at
-      <a href="mailto:ij1481534943@gmail.com">ij1481534943@gmail.com</a>. If you are pending or
-      rejected, or cannot sign in, in-app deletion is unreachable and this address is the only
-      route. See the <a href="delete-account.html">account deletion guide</a> for details.</li>
+      <a href="mailto:ij1481534943@gmail.com">ij1481534943@gmail.com</a>. If you cannot sign in,
+      in-app deletion is unreachable and this address is the only route. See the
+      <a href="delete-account.html">account deletion guide</a> for details.</li>
 </ul>
 
-<h2>7. Security measures</h2>
+<h2>8. Security measures</h2>
 <ul>
   <li>All traffic is encrypted with <strong>HTTPS</strong>.</li>
   <li>PINs are never stored in the clear — only as a Firebase Authentication hash.</li>
@@ -424,13 +481,16 @@ A legal guardian may request deletion using the contact details below.</p>
       <strong>goal data</strong>, and <strong>category names and colours</strong>
       <strong>in order to process account deletion</strong>. This permission is not used for any
       other purpose.</li>
-  <li>Accounts are approval-based, which blocks unauthorised sign-ups.</li>
+  <li>Sign-up takes effect immediately, but the operator can block access for an account found to
+      be misusing the Service.</li>
+  <li>Ads are rendered in a <strong>separate area</strong> that cannot read your data; advertising
+      providers have no route into the Service's storage.</li>
 </ul>
 
-<h2>8. Data protection officer and contact</h2>
-<p>This Service is <strong>run by an individual on a non-commercial basis</strong> and is not
-registered as a business. A trade name, representative, business registration number and business
-address therefore do not apply.</p>
+<h2>9. Data protection officer and contact</h2>
+<p>This Service is <strong>run by an individual</strong> and is not registered as a business. Users
+are not charged for it, but <strong>it may earn advertising revenue.</strong> A trade name,
+representative, business registration number and business address therefore do not apply.</p>
 <table>
   <tr><th>Data protection officer</th><td>이준호 (Lee Jun-ho)</td></tr>
   <tr><th>Enquiries and requests</th>
@@ -438,9 +498,9 @@ address therefore do not apply.</p>
 </table>
 <p>Send requests for access, correction, deletion or suspension of processing — and account deletion
 requests — to the address above; they are handled and answered <strong>within 7 days</strong>.</p>
-<p><strong>Even if your sign-up was not approved, or you have already removed the app, you can
-request account deletion at this address.</strong> While pending or rejected you cannot sign in, so
-in-app deletion is unavailable and this address is the only route. See the
+<p><strong>Even if you have already removed the app, or cannot sign in for any reason, you can
+request account deletion at this address.</strong> Without being able to sign in, in-app deletion is
+unavailable and this address is the only route. See the
 <a href="delete-account.html">account deletion guide</a> for details.</p>
 <p>To report or seek advice about a privacy infringement, you may contact the following bodies in
 the Republic of Korea:</p>
@@ -449,12 +509,18 @@ the Republic of Korea:</p>
   <li>Personal Information Dispute Mediation Committee — kopico.go.kr / 1833-6972</li>
 </ul>
 
-<h2>9. Governing language</h2>
+<h2>10. Governing language</h2>
 <p><strong>The Korean version of this policy is the authoritative text; the English version is
 provided for reference only.</strong> If the two differ in meaning, the Korean version prevails.</p>
 
-<h2>10. Revision history</h2>
+<h2>11. Revision history</h2>
 <ul>
+  <li><strong>Version 2.0 (effective 15 September 2026)</strong> — (1) added
+      <strong>section 5 (Interest-based advertising)</strong> now that the Service shows ads, and
+      corrected the statements in sections 1 and 3 that said it showed none. (2) Corrected sections 7
+      and 8, which were written around a sign-up approval step that no longer exists. (3) Changed the
+      description of how the Service is run from "non-commercial" to "may earn advertising revenue"
+      (section 9).</li>
   <li>Version 1.0 (25 July 2026) — first release</li>
 </ul>
 <p>If this policy changes, notice will appear in the Service from 7 days before the change takes effect.</p>
