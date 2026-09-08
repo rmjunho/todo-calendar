@@ -17,5 +17,7 @@ Disallow: /WORKLOG.md
 Disallow: /firestore.rules
 Disallow: /firestore.indexes.json
 Disallow: /firebase.json
+# 개발용 러너. 사람이 볼 페이지가 아니다.
+Disallow: /tools/
 
 Sitemap: https://todo-calendar.kro.kr/sitemap.xml

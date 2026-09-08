@@ -26,7 +26,7 @@
 
 ## 코드 규칙
 
-- 스크립트 로드 순서 유지: `i18n → legal → auth → calendar → export → todo → firebase(module)`.
+- 스크립트 로드 순서 유지: `i18n → legal → adzone → auth → calendar → export → todo → firebase(module)`.
 - **`js/firebase.js` 외에 새 ESM 모듈 금지.**
 - 클릭·입력은 기존 위임에 `case` 추가. **개별 `addEventListener` 금지.**
 - 입력은 **uncontrolled** 유지 (캐럿 보존).
@@ -58,6 +58,14 @@
 - 아젠다 한 줄의 높이 계산은 exRowH() 하나로만 한다. 세 곳에 흩뜨리지 마라.
 - saveTodo는 merge이고 saveCat은 통째 교체다. 혼동하면 필드가 조용히 사라진다.
 - order는 항목마다 하나다. 날짜별이 아니다. 한 날에서 바꾼 순서는 그 항목이 나오는 모든 날에 적용된다.
+- IMPORTANT: 광고(#adzone)는 #app 바깥에서만 산다. 안으로 옮기지 마라.
+  render()가 #app.innerHTML을 통째로 갈아엎으므로, 안에 있으면 렌더마다 광고가 파괴되고
+  다시 요청된다. 구글은 그 반복을 무효 트래픽으로 보고 계정을 정지시킨다.
+  같은 이유로 애드센스 자동 광고(Auto ads)를 켜지 마라 — 꽂는 자리를 통제할 수 없다.
+- 광고와 탭 바는 겹치지 않고 쌓인다. 광고는 bottom:0, 탭 바는 그 위 --tc-ad-h + 22px다.
+  이 변수를 본문 padding-bottom도 같이 읽는다. 한쪽만 고치면 마지막 줄이 광고 뒤로 숨는다.
+- js/adzone.js 호출부의 typeof 가드를 빼지 마라. 광고 차단기가 이 파일을 막는 일이 흔하고,
+  가드가 없으면 그때 render()가 ReferenceError로 끊겨 화면이 통째로 안 그려진다.
 - robots.txt에서 css/, js/, _ds/를 막지 마라. 이 앱은 HTML에 내용이 없어 막으면 구글이 빈 화면으로 읽는다.
 - index.html의 Search Console 소유확인 meta 태그를 지우지 마라. 지우면 소유 확인이 풀린다.
 
@@ -69,8 +77,10 @@
 - 코드를 고친 뒤 확인할 때는 캐시를 비우고 새로고침한다. 브라우저가 js/*.js를 캐시에서 쓴다.
 - selftest는 브라우저에서 ?selftest로 돈다. 실패하면 콘솔에 throw가 뜬다.
   결과를 보고할 때는 통과 개수와 실패한 검사 이름을 출력 그대로 옮긴다. 요약하지 않는다.
-  현재 기준선은 432개 전부 통과다.
-- selftest CLI 러너가 만들어진 뒤에는 러너의 명령과 stdout 마지막 줄과 exit code를 함께 보고한다.
+  현재 기준선은 440개 전부 통과다.
+- selftest CLI 러너는 `tools/selftest.mjs` 다. 서버를 띄운 채 `node tools/selftest.mjs` 로 돌린다
+  (전역 playwright 면 `PW_PATH="$(npm root -g)/playwright/index.js"` 를 앞에 붙인다).
+  보고할 때는 **명령과 stdout 마지막 줄과 exit code를 함께** 적는다.
 - 브라우저에서 눈으로 확인하지 않은 것을 완료라고 보고하지 마라.
   스스로 완료라고 한 것과 사용자가 화면에서 본 것이 다른 적이 여러 번 있었다.
 
