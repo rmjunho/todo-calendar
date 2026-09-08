@@ -195,3 +195,36 @@ input:focus,textarea:focus{outline:2px solid var(--tint);outline-offset:-1px}
 .legal table{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:14px;line-height:1.6}
 .legal th,.legal td{border:.5px solid var(--separator);padding:8px 10px;text-align:left;vertical-align:top}
 .legal th{background:var(--fill-quaternary);font-weight:600}
+
+/* --- 광고 자리 -------------------------------------------------------------
+   ★★ #adzone 은 index.html 에서 **#app 의 형제**다. 안으로 옮기지 마라 —
+   render() 가 #app.innerHTML 을 통째로 갈아엎으므로 안에 두면 매 렌더마다
+   광고가 다시 요청되고, 구글은 그것을 무효 트래픽으로 본다(js/adzone.js).
+
+   --tc-ad-h 는 광고 띠가 **실제로 차지한** 높이다. adzone.js 가 재서 넣고,
+   탭 바의 bottom 과 본문의 padding-bottom 이 같이 읽는다(calendar.js).
+   기본값 0 이라 광고가 없으면 화면이 예전 그대로다.
+   ★ 층 순서: 광고 40 < picker-menu 50 < 탭 바 60 < 점프 70 < 시트 100/110.
+     광고가 제일 아래라 시트가 열리면 시트가 덮는다 — 시트 버튼 옆에 광고가
+     붙어 잘못 눌리는 일이 없다(애드센스가 막는 배치다).
+   ★ 탭 바와 **겹치지 않는다.** 겹치기가 아니라 위아래로 쌓는 방식이다 —
+     광고는 bottom:0, 탭 바는 그 위로 --tc-ad-h 만큼 올라간다. */
+:root{--tc-ad-h:0px}
+#adzone{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;
+  background-color:var(--material-thick);
+  -webkit-backdrop-filter:blur(var(--blur-thick)) saturate(var(--backdrop-saturate));
+  backdrop-filter:blur(var(--blur-thick)) saturate(var(--backdrop-saturate));
+  box-shadow:inset 0 .5px 0 var(--separator);
+  /* 홈 인디케이터·제스처 바 아래로 광고가 깔리지 않게. 탭 바는 bottom:22px 로
+     피하고 있지만 이쪽은 바닥에 붙으므로 안전영역을 직접 받는다. */
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+/* ★ 광고가 **실제로 채워졌을 때만** 보인다. 차단기를 쓰거나 재고가 없으면
+   data-ad-status 가 'filled' 이 아니고, 그때 자리를 잡으면 화면 아래에 빈 띠만
+   남는다. adzone.js 의 adMeasure() 가 이 클래스를 토글한다. */
+#adzone.ad-on{display:block}
+/* 표시. 애드센스는 '광고'/'Advertisement' 같은 말만 허용한다 — 내용처럼 읽히는
+   말을 붙이면 정책 위반이다. 작게, 그러나 읽히게 둔다(tertiary 는 알파 .3 이라
+   이 크기에서 대비가 안 난다 — secondary 를 쓴다). */
+#adzone .ad-label{padding:3px 12px 0;font-size:10px;font-weight:600;letter-spacing:.4px;
+  color:var(--label-secondary)}
+#adzone ins.adsbygoogle{display:block;width:100%}

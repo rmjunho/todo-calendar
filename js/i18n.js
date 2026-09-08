@@ -428,7 +428,12 @@ const STR = {
     'err.status': '상태 변경에 실패했습니다',
     'err.mail': '메일 발송에 실패했습니다',
     'err.delete': '삭제에 실패했습니다',
-    'err.upload': '업로드에 실패했습니다'
+    'err.upload': '업로드에 실패했습니다',
+
+    // 광고 자리의 표시. ★ 애드센스는 광고에 붙일 수 있는 말을 제한한다 —
+    //   '광고'/'Advertisement'/'Sponsored Links' 만 된다. '추천'·'관련 정보'처럼
+    //   내용처럼 읽히는 말을 붙이면 정책 위반이다(내용과 광고의 혼동 금지).
+    'ad.label': '광고'
   },
 
   en: {
@@ -694,7 +699,9 @@ const STR = {
     'err.status': 'Could not change the status',
     'err.mail': 'Could not send the email',
     'err.delete': 'Deletion failed',
-    'err.upload': 'Upload failed'
+    'err.upload': 'Upload failed',
+
+    'ad.label': 'Advertisement'
   }
 };
 

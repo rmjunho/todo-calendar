@@ -42,15 +42,37 @@
 <link rel="stylesheet" href="_ds/ios-26-design-system-75cbb073-9cda-487c-ac9b-579bedbd0f5a/styles.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/style.css">
+
+<!-- 애드센스 라이브러리. ★ 승인 심사는 **여기 <head> 에 있는 이 태그**를 본다 —
+     스크립트로 나중에 끼워 넣으면 심사 크롤러가 못 볼 수 있다. 그래서 승인용
+     스니펫은 이 자리에 그대로 붙인다.
+     ⚠️ 지금은 주석이다. 애드센스에서 ca-pub 번호를 받으면 이 줄의 주석을 풀고
+        js/adzone.js 의 AD.client / AD.slot 을 **같은 값으로** 채운다. 한쪽만
+        채우면 광고가 안 나온다.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
 </head>
 <body>
 <div id="app"></div>
+
+<!-- ★★ 광고 자리. **#app 의 형제**다 — 안으로 옮기지 마라. ★★
+     render() 는 마지막에 #app.innerHTML 을 통째로 갈아엎는다(js/calendar.js).
+     광고를 그 안에 두면 달을 넘기거나 할 일을 체크할 때마다 광고가 파괴되고
+     다시 요청된다. 구글은 그 반복을 **무효 트래픽**으로 보고 계정을 정지시킨다.
+     자세한 것은 js/adzone.js 의 머리 주석. selftest 가 이 관계를 검사한다.
+     ⚠️ 비어 있는 것이 정상이다 — 애드센스를 설정하기 전에는 아무것도 안 들어간다. -->
+<div id="adzone"></div>
 
 <!-- 테마·언어 설정 + 문자열 테이블. legal.js 와 같은 계층이고 그중 맨 앞이다 —
      로드 즉시 applyTheme() 이 돌아야 첫 페인트에 흰 화면이 번쩍이지 않는다. -->
 <script src="js/i18n.js"></script>
 <!-- 약관 본문 상수. terms.html / privacy.html 도 이 파일 하나를 읽는다. -->
 <script src="js/legal.js"></script>
+<!-- 광고 자리. calendar.js 의 render() 가 끝에서 syncAdZone() 을 부르므로
+     calendar.js **앞**이어야 한다. i18n 의 t() 를 쓰므로 i18n.js 뒤여야 한다.
+     ⚠️ 이 파일은 광고 차단기에 막혀도 된다 — 호출부가 typeof 로 감싸져 있어
+        파일이 통째로 안 와도 앱은 그대로 돈다. -->
+<script src="js/adzone.js"></script>
 <!-- 로드 순서 고정: auth → calendar(state 생성) → export → todo(부트스트랩) -->
 <script src="js/auth.js"></script>
 <script src="js/calendar.js"></script>
